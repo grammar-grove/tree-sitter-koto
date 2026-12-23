@@ -1,34 +1,36 @@
 # tree-sitter-koto
 
-[Tree-sitter][tree-sitter] parser for [Koto][koto].
+[![CI](https://github.com/grammar-grove/tree-sitter-koto/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-koto/actions/workflows/ci.yml)
 
-## Current State
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Koto, maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-The parser is mostly usable, but there are some bugs that result in valid Koto
-expressions not being correctly processed.
+## Origin
 
-Contributions would be very welcome! See the [failing tests](./tests/failing)
-for a couple of examples of expressions that could be worked on.
+Forked from [koto-lang/tree-sitter-koto](https://github.com/koto-lang/tree-sitter-koto) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## Development
+## Use
 
-The [justfile][just] contains some commands that are
-useful during development, in particular `just test` which will generate the
-tree-sitter parser from [`grammar.js`](./grammar.js) and then run the tests
-contained in [`test/corpus`](./test/corpus).
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-`just watch test` will re-run `just test` when files are updated.
+## Develop
 
-Arguments can be passed to `just watch test`, 
-e.g. `just watch test --debug -f identifiers` will generate the parser with
-debug logging enabled, and then run only the `identifiers` test.
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
 
-[`src/scanner.c`](./src/scanner.c) contains the [external scanner][scanner] used 
-by the grammar, handling some of the more complex aspects of parsing Koto code. 
-Debug logging for the scanner can be enabled via a preprocesser definition at the 
-top of the file.
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
 
-[koto]: https://koto.dev
-[just]: https://github.com/casey/just
-[tree-sitter]: https://tree-sitter.github.io
-[scanner]: https://tree-sitter.github.io/tree-sitter/creating-parsers#external-scanners
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.
