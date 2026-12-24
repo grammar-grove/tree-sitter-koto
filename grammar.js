@@ -58,8 +58,6 @@ module.exports = grammar({
     [$.comma_separated],
     [$.variable, $._map_key],
     [$._term_ext, $._range_end],
-    [$._term_ext, $._term_range_inclusive],
-    [$._term_ext, $._term_range],
   ],
 
   word: ($) => $.identifier,
