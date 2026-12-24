@@ -1,6 +1,5 @@
 ; Scopes
-(function
-  body: (_) @local.scope)
+(function) @local.scope
 
 ; Definitions
 (assign

@@ -2,6 +2,7 @@
 
 const PREC = {
   comma: 1,
+  pipe: 2,
   assign: 2,
   keyword: 3,
   call: 4,
@@ -24,7 +25,8 @@ const meta_id = /@[\p{XID_Start}][\p{XID_Continue}]*/;
 module.exports = grammar({
   name: "koto",
 
-  extras: ($) => [$.comment, /[ \t]/],
+  // A line break that no layout token is expected for, as inside brackets, is blank
+  extras: ($) => [$.comment, $._line_continuation, /[ \t\r\n]/],
 
   externals: ($) => [
     $._newline,
@@ -37,17 +39,17 @@ module.exports = grammar({
     $._raw_string_end,
     $._interpolation_start,
     $._interpolation_end,
-    $._operator_continuation_add,
-    $._operator_continuation_multiply,
-    $._operator_continuation_power,
-    $._operator_continuation_comparison,
+    $._chain_indent,
+    $._chain_newline,
+    $._line_continuation,
+    $._spaced_minus,
+    $._map_indent,
     $.error_sentinel,
   ],
 
   conflicts: ($) => [
     [$.module],
     [$._term, $.assign_targets],
-    [$._flexi_comma],
     [$.assign_expressions],
     [$._term_ext, $._block_expression],
     [$._inline_expressions],
@@ -55,6 +57,9 @@ module.exports = grammar({
     [$.comma_separated, $._inline_expression],
     [$.comma_separated],
     [$.variable, $._map_key],
+    [$._term_ext, $._range_end],
+    [$._term_ext, $._term_range_inclusive],
+    [$._term_ext, $._term_range],
   ],
 
   word: ($) => $.identifier,
@@ -69,7 +74,12 @@ module.exports = grammar({
 
     _inline_expression: ($) => choice($._expression, $._control_flow, $.comma_separated),
 
-    _expression: ($) => choice($._term_ext, $._assignment, $.call, $.yield, $.import, $.export, $.debug),
+    _expression: ($) =>
+      choice($._term_ext, alias($._pipe, $.boolean_op), $._assignment, $.call, $.yield, $.import, $.export, $.debug),
+
+    // The pipe binds loosest, so `f x -> g` passes the result of `f x` to `g`
+    // and is never part of an argument
+    _pipe: ($) => prec.left(PREC.pipe, seq($._expression, "->", $._term_ext)),
 
     _term_ext: ($) =>
       choice(
@@ -81,6 +91,7 @@ module.exports = grammar({
         $.boolean_op,
         $.function,
         $.chain,
+        alias($._range_chain, $.chain),
         $.not,
       ),
 
@@ -92,11 +103,34 @@ module.exports = grammar({
     _control_flow: ($) => choice($.return, $.throw, $.break, $.continue),
 
     _block_expression: ($) =>
-      choice($.if, $.switch, $.match, $.for, $.while, $.until, $.loop, $.try, $.function, $.call_indented),
+      choice(
+        $.if,
+        $.switch,
+        $.match,
+        $.for,
+        $.while,
+        $.until,
+        $.loop,
+        $.try,
+        $.function,
+        $.call_indented,
+        alias($._block_assign, $.assign),
+      ),
+
+    // A block used as a value, e.g. `x = match y`
+    _block_assign: ($) =>
+      prec.right(
+        PREC.assign,
+        seq(
+          field("lhs", $._assign_target),
+          "=",
+          field("rhs", choice($.if, $.switch, $.match, $.for, $.while, $.until, $.loop, $.try)),
+        ),
+      ),
 
     _expressions: ($) => choice($._expression, $.comma_separated),
 
-    comma_separated: ($) => seq($._expression, repeat1(seq(",", optional($._newline), $._expression)), optional(",")),
+    comma_separated: ($) => seq($._expression, repeat1(seq(",", $._expression)), optional(",")),
 
     block: ($) => seq($._indent, repeat1($._line_start), $._dedent),
 
@@ -104,6 +138,8 @@ module.exports = grammar({
       choice(
         $._inline_expressions,
         $.block,
+        // A function, loop or arm body may be a map written as an indented block
+        $.map_block,
         // Allow the expression to be left incomplete
         $._newline,
       ),
@@ -112,22 +148,62 @@ module.exports = grammar({
 
     // Chained expressions, e.g. `x[0]?.foo(123)`
     chain: ($) =>
-      prec(
+      prec.right(
         PREC.chain,
         seq(
           // The start of the chain
           field("start", $._term),
           // The chain's subsequent expressions
-          repeat1(
-            choice(
-              $.null_check, // ?
-              $.call_args, // ()
-              $.index, // []
-              $.lookup, // .
-            ),
-          ),
+          choice(seq(repeat1($._chain_node), optional($._chain_block)), $._chain_block),
         ),
       ),
+
+    // A chain on following lines applies to a whole range, e.g.
+    //   1..10
+    //     .each f
+    _range_chain: ($) =>
+      prec.dynamic(
+        1,
+        seq(
+          field("start", choice(alias($._term_range, $.range), alias($._term_range_inclusive, $.range_inclusive))),
+          $._chain_block,
+        ),
+      ),
+
+    // Ranges between terms, which is what a chain on the next line can follow
+    _term_range: ($) => seq($._range_end, "..", $._range_end),
+    _term_range_inclusive: ($) => seq($._range_end, "..=", $._range_end),
+    _range_end: ($) => choice($._term, alias($._inline_chain, $.chain), alias($._inline_arithmetic, $.binary_op)),
+    _inline_arithmetic: ($) =>
+      choice(
+        prec.left(PREC.add, seq($._range_end, choice("-", "+", alias($._spaced_minus, "-")), $._range_end)),
+        prec.left(PREC.multiply, seq($._range_end, choice("*", "/", "%"), $._range_end)),
+      ),
+    _inline_chain: ($) => seq(field("start", $._term), repeat1($._chain_node)),
+
+    _chain_node: ($) =>
+      choice(
+        $.null_check, // ?
+        $.call_args, // ()
+        $.index, // []
+        $.lookup, // .
+      ),
+
+    // Indented lines that continue a chain, e.g.
+    //   x
+    //     .foo 1
+    //     .bar()
+    // The negative precedence leaves the lines to a whole range when the chain
+    // would be that range's end.
+    _chain_block: ($) =>
+      prec(-1, seq($._chain_indent, $._chain_line, repeat(seq(optional($._chain_newline), $._chain_line)), $._dedent)),
+
+    _chain_line: ($) =>
+      prec.right(
+        seq(alias($._line_lookup, $.lookup), repeat($._chain_node), optional(alias($._call_args, $.call_args))),
+      ),
+
+    _line_lookup: ($) => seq(".", choice($.identifier, $.string)),
 
     // Paren-free calls
     // e.g. `f 1, 2`
@@ -140,8 +216,14 @@ module.exports = grammar({
     call_indented: ($) =>
       prec.right(
         PREC.call,
-        seq(field("function", choice($.identifier, $.chain)), seq($._indent, $._call_args, $._dedent)),
+        seq(
+          field("function", choice($.identifier, $.chain)),
+          seq($._indent, choice($._call_args, alias($._call_map_block_args, $.call_arg)), $._dedent),
+        ),
       ),
+
+    _call_chain_with_map: ($) =>
+      prec.right(seq(field("function", $.chain), $._indent, alias($._call_map_block_args, $.call_arg), $._dedent)),
 
     // Parenthesized call args, captured in a chain
     // e.g. `f(1, 2)`
@@ -153,15 +235,23 @@ module.exports = grammar({
       prec.right(
         seq(
           $.call_arg,
-          repeat(seq(",", optional($._newline), $.call_arg)),
-          optional(seq(",", optional($._newline), alias($._call_map_block_arg, $.call_arg))),
+          repeat(seq(",", $.call_arg)),
+          // A trailing comma, or a map block as the last argument
+          optional(seq(",", optional(alias($._call_map_block_arg, $.call_arg)))),
         ),
       ),
 
     call_arg: ($) =>
       choice(
         prec.right(seq($._term_ext, optional($.ellipsis))),
+        // e.g. `print x.extend` with the entries of a map on the following lines
+        alias($._call_chain_with_map, $.call_indented),
         $.call,
+        $._assignment,
+        $.if,
+        alias($._value_if, $.if),
+        $.match,
+        $.switch,
         // Allow nested function calls in arguments with higher precedence
         prec.right(PREC.chain, $.chain),
       ),
@@ -194,7 +284,15 @@ module.exports = grammar({
             "rhs",
             choice(
               seq($._indent, choice($._expression, $.assign_expressions), $._dedent),
-              choice($._expression, $.assign_expressions, $.map_block),
+              choice(
+                $._expression,
+                $.assign_expressions,
+                $.map_block,
+                $.range_from,
+                $.range_to,
+                $.range_to_inclusive,
+                $.range_full,
+              ),
             ),
           ),
         ),
@@ -209,13 +307,16 @@ module.exports = grammar({
         PREC.assign,
         seq(
           $._expression,
-          repeat1(seq(token.immediate(","), optional($._newline), $._expression)),
+          // Skipped values are null, e.g. `x = 10, , 20`
+          repeat1(seq(token.immediate(","), repeat(","), $._expression)),
           // Optional trailing comma
           optional(","),
         ),
       ),
 
-    let_assign: ($) => choice(seq("let", $.variable, repeat(seq(token.immediate(","), $.variable)), $._assign_rhs)),
+    let_assign: ($) => seq("let", $._let_target, repeat(seq(token.immediate(","), $._let_target)), $._assign_rhs),
+
+    _let_target: ($) => choice($.variable, seq($.unpacked_map, optional(seq(":", $.type)))),
 
     variable: ($) => seq($.identifier, optional(seq(":", $.type))),
 
@@ -233,28 +334,22 @@ module.exports = grammar({
 
     binary_op: ($) =>
       choice(
-        binary_op($, choice("-", "+"), $._operator_continuation_add, prec.left, PREC.add),
-        binary_op($, choice("*", "/", "%"), $._operator_continuation_multiply, prec.left, PREC.multiply),
-        binary_op($, "^", $._operator_continuation_power, prec.right, PREC.power),
+        // A `-` followed by a blank is a subtraction, never a negation
+        binary_op($, choice("-", "+", alias($._spaced_minus, "-")), prec.left, PREC.add),
+        binary_op($, choice("*", "/", "%"), prec.left, PREC.multiply),
+        binary_op($, "^", prec.right, PREC.power),
       ),
 
-    comparison_op: ($) =>
-      binary_op(
-        $,
-        choice("!=", "==", ">=", ">", "<=", "<"),
-        $._operator_continuation_comparison,
-        prec.left,
-        PREC.comparison,
-      ),
+    comparison_op: ($) => binary_op($, choice("!=", "==", ">=", ">", "<=", "<"), prec.left, PREC.comparison),
 
-    boolean_op: ($) =>
-      choice(binary_op($, "and", null, prec.left, PREC.and), binary_op($, "or", null, prec.left, PREC.or)),
+    boolean_op: ($) => choice(binary_op($, "and", prec.left, PREC.and), binary_op($, "or", prec.left, PREC.or)),
 
     range: ($) => prec.left(PREC.range, seq($._term_ext, "..", $._term_ext)),
 
     range_inclusive: ($) => prec.left(PREC.range, seq($._term_ext, "..=", $._term_ext)),
 
-    range_from: ($) => prec.left(PREC.range, seq($._term_ext, "..")),
+    // Right associative so that an end on the same line is taken
+    range_from: ($) => prec.right(PREC.range, seq($._term_ext, "..")),
 
     range_to: ($) => prec.left(PREC.range, seq("..", $._term_ext)),
 
@@ -278,6 +373,9 @@ module.exports = grammar({
         seq($.test, field("name", $.identifier)),
         prec.right(seq(field("id", $.meta_id), optional(field("name", $.identifier)))),
         "@[]",
+        "@[]=",
+        "@.",
+        "@.=",
         "@||",
         "@+",
         "@-",
@@ -285,6 +383,12 @@ module.exports = grammar({
         "@/",
         "@%",
         "@^",
+        "@r+",
+        "@r-",
+        "@r*",
+        "@r/",
+        "@r%",
+        "@r^",
         "@+=",
         "@-=",
         "@*=",
@@ -326,14 +430,17 @@ module.exports = grammar({
         ),
       ),
 
-    parenthesized: ($) => prec(PREC.parenthesized, seq("(", $._expression, ")")),
+    parenthesized: ($) =>
+      prec(
+        PREC.parenthesized,
+        seq("(", choice($._expression, $.range_from, $.range_to, $.range_to_inclusive, $.range_full), ")"),
+      ),
 
     tuple: ($) =>
       prec(
         PREC.parenthesized,
         seq(
           "(",
-          optional($._newline),
           optional(
             choice(
               // Just a comma
@@ -346,7 +453,6 @@ module.exports = grammar({
               ),
             ),
           ),
-          optional($._newline),
           ")",
         ),
       ),
@@ -356,30 +462,27 @@ module.exports = grammar({
         PREC.parenthesized,
         seq(
           "[",
-          optional($._newline),
           optional(
             choice(
               // just a comma
               $._flexi_comma,
               // At least one element, with optional trailing comma
-              seq($.element, repeat(seq($._flexi_comma, $.element)), optional($._flexi_comma)),
+              // Skipped positions are null elements, e.g. `[1, , 3]`
+              seq($.element, repeat(seq(repeat1($._flexi_comma), $.element)), optional($._flexi_comma)),
             ),
           ),
-          optional($._newline),
           "]",
         ),
       ),
 
-    _flexi_comma: ($) => seq(repeat($._newline), token.immediate(","), repeat($._newline)),
+    _flexi_comma: (_) => ",",
 
     element: ($) => $._term_ext,
 
     map: ($) =>
       seq(
         "{",
-        optional($._newline),
         optional(seq($.entry_inline, repeat(seq($._flexi_comma, $.entry_inline)), optional($._flexi_comma))),
-        optional($._newline),
         "}",
       ),
 
@@ -391,10 +494,7 @@ module.exports = grammar({
       seq(
         field("key", $._map_key),
         ":",
-        field(
-          "value",
-          choice(alias($._map_block_tuple_value, $.comma_separated), $._line_or_block, $.call_indented, $.map_block),
-        ),
+        field("value", choice(alias($._map_block_tuple_value, $.comma_separated), $._line_or_block, $.call_indented)),
       ),
 
     _map_key: ($) => choice($.identifier, $.meta, $.string),
@@ -402,9 +502,7 @@ module.exports = grammar({
     unpacked_map: ($) =>
       seq(
         "{",
-        optional($._newline),
         optional(seq($._unpacked_field, repeat(seq($._flexi_comma, $._unpacked_field)), optional($._flexi_comma))),
-        optional($._newline),
         "}",
       ),
 
@@ -420,14 +518,29 @@ module.exports = grammar({
         seq($._raw_string_start, optional($.raw_string_content), $._raw_string_end),
       ),
 
-    string_content: ($) => repeat1(choice($.escape, $.interpolation, /./, /\s/)),
+    // A blank in a string is text, so it outranks the blank of `extras`
+    string_content: ($) => repeat1(choice($.escape, $.interpolation, /./, token(prec(1, /\s/)))),
 
-    raw_string_content: ($) => repeat1(/./),
+    raw_string_content: ($) => repeat1(choice(/./, token(prec(1, /\s/)))),
 
     interpolation: ($) =>
-      seq("{", $._interpolation_start, optional($._expressions), optional($.format), $._interpolation_end, "}"),
+      seq(
+        "{",
+        $._interpolation_start,
+        optional(choice($._expressions, alias($._value_if, $.if))),
+        optional($.format),
+        $._interpolation_end,
+        "}",
+      ),
 
-    format: ($) => seq(":", choice($.number, seq(optional($.fill_char), $.alignment, $.number), repeat(/./))),
+    format: ($) =>
+      seq(
+        ":",
+        optional(seq(optional($.fill_char), $.alignment)),
+        // Width and precision, e.g. `8`, `.3` or `08.3`
+        optional($.number),
+        optional(token.immediate(/[?bBeEoxX]/)),
+      ),
 
     fill_char: ($) => /./,
     alignment: ($) => choice("<", "^", ">"),
@@ -438,10 +551,39 @@ module.exports = grammar({
           "if",
           field("condition", $._expression),
           choice(
-            seq("then", field("then", $._expression), optional(seq("else", field("else", $._expression))), $._newline),
+            seq(
+              "then",
+              field("then", $._expression),
+              optional(choice(seq("else", field("else", $._expression)), alias($._inline_else_if, $.else_if))),
+              $._newline,
+            ),
             seq(field("then", $.block), repeat($.else_if), optional($.else)),
             $._newline,
           ),
+        ),
+      ),
+
+    // An `if` with both branches can be an argument, and takes no line break
+    _value_if: ($) =>
+      prec.right(
+        seq(
+          "if",
+          field("condition", $._expression),
+          "then",
+          field("then", $._expression),
+          "else",
+          field("else", $._expression),
+        ),
+      ),
+
+    _inline_else_if: ($) =>
+      prec.right(
+        seq(
+          "else if",
+          field("condition", $._expression),
+          "then",
+          field("then", $._expression),
+          optional(choice(seq("else", field("else", $._expression)), alias($._inline_else_if, $.else_if))),
         ),
       ),
 
@@ -464,7 +606,8 @@ module.exports = grammar({
         ),
       ),
 
-    match_conditions: ($) => prec.right(seq($._term_ext, repeat(seq(",", $._term_ext)))),
+    match_conditions: ($) =>
+      prec.right(seq(choice($._term_ext, $.call), repeat(seq(",", choice($._term_ext, $.call))))),
 
     match_arm: ($) =>
       seq(
@@ -479,12 +622,58 @@ module.exports = grammar({
     match_patterns: ($) =>
       seq(choice($._match_term, $.match_terms), repeat(seq("or", choice($._match_term, $.match_terms)))),
 
-    _match_term: ($) => choice($._constants, $.number, $.negate, $.string, $.variable, $.tuple, $.unpacked_map),
+    _match_term: ($) =>
+      choice(
+        $._constants,
+        $.number,
+        $.negate,
+        $.string,
+        $.variable,
+        alias($._pattern_chain, $.chain),
+        alias($._pattern_tuple, $.tuple),
+        $.unpacked_map,
+      ),
+
+    // A lookup used as a value, e.g. `color.red`
+    _pattern_chain: ($) => seq(field("start", $.identifier), repeat1($.lookup)),
+
+    _pattern_tuple: ($) =>
+      seq(
+        "(",
+        optional(
+          seq(
+            alias($._pattern_element, $.element),
+            repeat(seq(",", alias($._pattern_element, $.element))),
+            optional(","),
+          ),
+        ),
+        ")",
+      ),
+
+    _pattern_element: ($) =>
+      choice(
+        $._constants,
+        $.number,
+        $.negate,
+        $.string,
+        seq($.identifier, optional(seq(":", $.type))),
+        $.ellipsis,
+        seq($.ellipsis, $.identifier),
+        seq($.identifier, $.ellipsis),
+        alias($._pattern_tuple, $.tuple),
+        $.unpacked_map,
+      ),
 
     match_terms: ($) => seq($._match_term, repeat1(seq(",", $._match_term))),
 
     for: ($) =>
-      seq("for", field("args", $.for_args), "in", field("range", $._expression), field("body", $._line_or_block)),
+      seq(
+        "for",
+        field("args", $.for_args),
+        "in",
+        field("range", choice($._expression, $.range_to, $.range_to_inclusive)),
+        field("body", $._line_or_block),
+      ),
 
     for_args: ($) => seq($._for_arg, repeat(seq(",", $._for_arg))),
 
@@ -547,9 +736,9 @@ module.exports = grammar({
 
     import_item: ($) => seq(choice($.string, $.identifier), optional(seq("as", $.identifier))),
 
-    try: ($) => seq("try", $._line_or_block, repeat1($.catch), optional($.finally)),
+    try: ($) => prec.right(seq("try", $._line_or_block, repeat1($.catch), optional($.finally))),
 
-    catch: ($) => seq("catch", $._catch_arg, $._line_or_block),
+    catch: ($) => seq("catch", $._catch_arg, optional(seq(":", $.type)), $._line_or_block),
 
     _catch_arg: ($) => choice($.identifier, $.unpacked_map),
 
@@ -571,7 +760,13 @@ module.exports = grammar({
         ),
       ),
 
-    _call_map_block_arg: ($) => $.map_block,
+    // Only an indented line that starts with `key:` opens a map after a comma
+    _call_map_block_arg: ($) => alias($._indented_map_block, $.map_block),
+
+    _indented_map_block: ($) => seq($._map_indent, repeat1($.entry_block), $._dedent),
+
+    // The entries of a map block that is the only argument of an indented call
+    _call_map_block_args: ($) => repeat1($.entry_block),
 
     _map_block_tuple_value: ($) => prec(PREC.comma, seq($._expression, ",", $._newline)),
   },
@@ -581,14 +776,8 @@ function assign_op($, operator, precedence_fn) {
   return precedence_fn(PREC.assign, seq($._assign_target, operator, $._expression));
 }
 
-function binary_op($, operator, operator_continuation, precedence_fn, precedence) {
-  const operator_token =
-    operator_continuation == null ? operator : choice(operator, seq(operator_continuation, operator));
-
-  return precedence_fn(
-    precedence,
-    seq($._term_ext, choice(seq(operator_token, $._term_ext), seq(operator_token, $._indent, $._term_ext, $._dedent))),
-  );
+function binary_op($, operator_token, precedence_fn, precedence) {
+  return precedence_fn(precedence, seq($._term_ext, operator_token, $._term_ext));
 }
 
 function keyword_expression_single($, keyword) {

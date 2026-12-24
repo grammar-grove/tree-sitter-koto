@@ -129,11 +129,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -149,11 +157,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -193,7 +209,23 @@
             "named": true
           },
           {
+            "type": "range_from",
+            "named": true
+          },
+          {
+            "type": "range_full",
+            "named": true
+          },
+          {
             "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "range_to",
+            "named": true
+          },
+          {
+            "type": "range_to_inclusive",
             "named": true
           },
           {
@@ -205,11 +237,27 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "true",
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -657,6 +705,10 @@
       "required": true,
       "types": [
         {
+          "type": "assign",
+          "named": true
+        },
+        {
           "type": "binary_op",
           "named": true
         },
@@ -665,11 +717,23 @@
           "named": true
         },
         {
+          "type": "call",
+          "named": true
+        },
+        {
           "type": "chain",
           "named": true
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "debug",
+          "named": true
+        },
+        {
+          "type": "export",
           "named": true
         },
         {
@@ -685,6 +749,14 @@
           "named": true
         },
         {
+          "type": "import",
+          "named": true
+        },
+        {
+          "type": "let_assign",
+          "named": true
+        },
+        {
           "type": "list",
           "named": true
         },
@@ -694,6 +766,14 @@
         },
         {
           "type": "meta",
+          "named": true
+        },
+        {
+          "type": "modify_assign",
+          "named": true
+        },
+        {
+          "type": "multi_assign",
           "named": true
         },
         {
@@ -739,6 +819,10 @@
         {
           "type": "tuple",
           "named": true
+        },
+        {
+          "type": "yield",
+          "named": true
         }
       ]
     }
@@ -782,6 +866,10 @@
       "required": true,
       "types": [
         {
+          "type": "assign",
+          "named": true
+        },
+        {
           "type": "binary_op",
           "named": true
         },
@@ -791,6 +879,10 @@
         },
         {
           "type": "call",
+          "named": true
+        },
+        {
+          "type": "call_indented",
           "named": true
         },
         {
@@ -806,6 +898,10 @@
           "named": true
         },
         {
+          "type": "entry_block",
+          "named": true
+        },
+        {
           "type": "false",
           "named": true
         },
@@ -815,6 +911,14 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
+          "named": true
+        },
+        {
+          "type": "let_assign",
           "named": true
         },
         {
@@ -830,7 +934,19 @@
           "named": true
         },
         {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "meta",
+          "named": true
+        },
+        {
+          "type": "modify_assign",
+          "named": true
+        },
+        {
+          "type": "multi_assign",
           "named": true
         },
         {
@@ -867,6 +983,10 @@
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "switch",
           "named": true
         },
         {
@@ -1010,6 +1130,10 @@
           "named": true
         },
         {
+          "type": "map_block",
+          "named": true
+        },
+        {
           "type": "meta",
           "named": true
         },
@@ -1074,6 +1198,10 @@
           "named": true
         },
         {
+          "type": "type",
+          "named": true
+        },
+        {
           "type": "unpacked_map",
           "named": true
         },
@@ -1129,6 +1257,14 @@
             "named": true
           },
           {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "range_inclusive",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
@@ -1149,7 +1285,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "call_args",
@@ -1635,7 +1771,7 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
@@ -1652,6 +1788,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "ellipsis",
           "named": true
         },
         {
@@ -1720,6 +1860,14 @@
         },
         {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "unpacked_map",
           "named": true
         }
       ]
@@ -1870,16 +2018,272 @@
           }
         ]
       },
+      "else": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "assign",
+            "named": true
+          },
+          {
+            "type": "binary_op",
+            "named": true
+          },
+          {
+            "type": "boolean_op",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "chain",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "debug",
+            "named": true
+          },
+          {
+            "type": "export",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "function",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "import",
+            "named": true
+          },
+          {
+            "type": "let_assign",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": true
+          },
+          {
+            "type": "meta",
+            "named": true
+          },
+          {
+            "type": "modify_assign",
+            "named": true
+          },
+          {
+            "type": "multi_assign",
+            "named": true
+          },
+          {
+            "type": "negate",
+            "named": true
+          },
+          {
+            "type": "not",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "yield",
+            "named": true
+          }
+        ]
+      },
       "then": {
         "multiple": false,
         "required": true,
         "types": [
           {
+            "type": "assign",
+            "named": true
+          },
+          {
+            "type": "binary_op",
+            "named": true
+          },
+          {
             "type": "block",
+            "named": true
+          },
+          {
+            "type": "boolean_op",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "chain",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "debug",
+            "named": true
+          },
+          {
+            "type": "export",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "function",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "import",
+            "named": true
+          },
+          {
+            "type": "let_assign",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": true
+          },
+          {
+            "type": "meta",
+            "named": true
+          },
+          {
+            "type": "modify_assign",
+            "named": true
+          },
+          {
+            "type": "multi_assign",
+            "named": true
+          },
+          {
+            "type": "negate",
+            "named": true
+          },
+          {
+            "type": "not",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "yield",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "else_if",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2452,6 +2856,10 @@
           "named": true
         },
         {
+          "type": "map_block",
+          "named": true
+        },
+        {
           "type": "meta",
           "named": true
         },
@@ -2618,6 +3026,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
             "named": true
           },
           {
@@ -2795,6 +3207,14 @@
             "named": true
           },
           {
+            "type": "range_to",
+            "named": true
+          },
+          {
+            "type": "range_to_inclusive",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
@@ -2946,6 +3366,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
             "named": true
           },
           {
@@ -3665,6 +4089,10 @@
           "named": true
         },
         {
+          "type": "if",
+          "named": true
+        },
+        {
           "type": "import",
           "named": true
         },
@@ -3856,7 +4284,23 @@
             "named": true
           },
           {
+            "type": "range_from",
+            "named": true
+          },
+          {
+            "type": "range_full",
+            "named": true
+          },
+          {
             "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "range_to",
+            "named": true
+          },
+          {
+            "type": "range_to_inclusive",
             "named": true
           },
           {
@@ -3886,6 +4330,14 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "type",
+          "named": true
+        },
+        {
+          "type": "unpacked_map",
+          "named": true
+        },
         {
           "type": "variable",
           "named": true
@@ -4017,6 +4469,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
             "named": true
           },
           {
@@ -4352,6 +4808,10 @@
             "named": true
           },
           {
+            "type": "map_block",
+            "named": true
+          },
+          {
             "type": "meta",
             "named": true
           },
@@ -4447,6 +4907,10 @@
         },
         {
           "type": "boolean_op",
+          "named": true
+        },
+        {
+          "type": "call",
           "named": true
         },
         {
@@ -4613,6 +5077,10 @@
           "named": true
         },
         {
+          "type": "map_block",
+          "named": true
+        },
+        {
           "type": "meta",
           "named": true
         },
@@ -4692,6 +5160,10 @@
       "required": true,
       "types": [
         {
+          "type": "chain",
+          "named": true
+        },
+        {
           "type": "false",
           "named": true
         },
@@ -4746,6 +5218,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "chain",
+          "named": true
+        },
         {
           "type": "false",
           "named": true
@@ -5267,7 +5743,23 @@
             "named": true
           },
           {
+            "type": "range_from",
+            "named": true
+          },
+          {
+            "type": "range_full",
+            "named": true
+          },
+          {
             "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "range_to",
+            "named": true
+          },
+          {
+            "type": "range_to_inclusive",
             "named": true
           },
           {
@@ -5602,7 +6094,23 @@
           "named": true
         },
         {
+          "type": "range_from",
+          "named": true
+        },
+        {
+          "type": "range_full",
+          "named": true
+        },
+        {
           "type": "range_inclusive",
+          "named": true
+        },
+        {
+          "type": "range_to",
+          "named": true
+        },
+        {
+          "type": "range_to_inclusive",
           "named": true
         },
         {
@@ -6528,6 +7036,10 @@
             "named": true
           },
           {
+            "type": "map_block",
+            "named": true
+          },
+          {
             "type": "meta",
             "named": true
           },
@@ -6681,6 +7193,10 @@
         },
         {
           "type": "map",
+          "named": true
+        },
+        {
+          "type": "map_block",
           "named": true
         },
         {
@@ -6986,6 +7502,10 @@
           "named": true
         },
         {
+          "type": "map_block",
+          "named": true
+        },
+        {
           "type": "meta",
           "named": true
         },
@@ -7206,6 +7726,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
             "named": true
           },
           {
@@ -7511,6 +8035,10 @@
           },
           {
             "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
             "named": true
           },
           {
@@ -7995,6 +8523,14 @@
     "named": false
   },
   {
+    "type": "@.",
+    "named": false
+  },
+  {
+    "type": "@.=",
+    "named": false
+  },
+  {
     "type": "@/",
     "named": false
   },
@@ -8027,11 +8563,39 @@
     "named": false
   },
   {
+    "type": "@[]=",
+    "named": false
+  },
+  {
     "type": "@^",
     "named": false
   },
   {
     "type": "@^=",
+    "named": false
+  },
+  {
+    "type": "@r%",
+    "named": false
+  },
+  {
+    "type": "@r*",
+    "named": false
+  },
+  {
+    "type": "@r+",
+    "named": false
+  },
+  {
+    "type": "@r-",
+    "named": false
+  },
+  {
+    "type": "@r/",
+    "named": false
+  },
+  {
+    "type": "@r^",
     "named": false
   },
   {

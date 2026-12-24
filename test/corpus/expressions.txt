@@ -137,12 +137,12 @@ binary_op_multi_line_post
 
 (module
   (binary_op
-    (number)
     (binary_op
       (number)
       (binary_op
         (number)
-        (number)))))
+        (number)))
+    (number)))
 
 ===========================================================================================
 binary_op_multi_line_pre

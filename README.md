@@ -10,6 +10,11 @@ A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for Koto, ma
 Forked from [koto-lang/tree-sitter-koto](https://github.com/koto-lang/tree-sitter-koto) and detached from its fork network. Upstream changes are
 merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
+## Known limitations
+
+- Nesting more than 384 indented blocks, or more than 200 strings inside one another's interpolations, is a parse error:
+  the scanner state is limited to 1024 bytes.
+
 ## Use
 
 This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which

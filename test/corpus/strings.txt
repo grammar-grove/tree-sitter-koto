@@ -227,5 +227,4 @@ incomplete_string_interpolation
     (string_quote))
   (ERROR
     (string_quote)
-    (ERROR
-      (string_quote))))
+    (string_quote)))
