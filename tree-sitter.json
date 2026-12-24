@@ -13,7 +13,7 @@
     }
   ],
   "metadata": {
-    "version": "0.16.1",
+    "version": "0.16.2",
     "license": "MIT",
     "description": "Koto grammar for tree-sitter",
     "authors": [
