@@ -1,0 +1,21 @@
+double = |x| x + x
+# <- definition.function
+
+zoo = {
+# <- definition.variable
+  speak: |self| double(self.age),
+# ^ definition.method
+#               ^ reference.call
+  @display: |self| 'zoo',
+# ^ definition.method
+}
+
+export feed = |n| n
+#      ^ definition.function
+
+export limit = 3
+#      ^ definition.variable
+
+print zoo.speak()
+# <- reference.call
+#         ^ reference.call

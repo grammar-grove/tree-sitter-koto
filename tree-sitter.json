@@ -7,13 +7,14 @@
       "path": ".",
       "file-types": ["koto"],
       "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm",
       "injection-regex": "koto",
       "injections": "queries/injections.scm",
       "locals": "queries/locals.scm"
     }
   ],
   "metadata": {
-    "version": "0.16.2",
+    "version": "0.17.0",
     "license": "MIT",
     "description": "Koto grammar for tree-sitter",
     "authors": [

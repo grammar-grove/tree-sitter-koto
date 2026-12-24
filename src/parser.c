@@ -1076459,8 +1076459,8 @@ TS_PUBLIC const TSLanguage *tree_sitter_koto(void) {
     .max_reserved_word_set_size = 0,
     .metadata = {
       .major_version = 0,
-      .minor_version = 16,
-      .patch_version = 2,
+      .minor_version = 17,
+      .patch_version = 0,
     },
   };
   return &language;
