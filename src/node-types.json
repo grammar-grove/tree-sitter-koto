@@ -37,6 +37,10 @@
           "named": true
         },
         {
+          "type": "type",
+          "named": true
+        },
+        {
           "type": "variable",
           "named": true
         }
@@ -105,6 +109,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -114,6 +122,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -229,6 +241,10 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
@@ -238,6 +254,10 @@
           },
           {
             "type": "switch",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -289,6 +309,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -298,6 +322,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -377,11 +405,19 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "throw",
           "named": true
         },
         {
@@ -717,6 +753,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -726,6 +766,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -805,11 +849,19 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "throw",
           "named": true
         },
         {
@@ -1106,11 +1158,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -1126,11 +1186,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -1186,11 +1254,19 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
           "type": "throw",
           "named": true
         },
         {
           "type": "true",
+          "named": true
+        },
+        {
+          "type": "try",
           "named": true
         },
         {
@@ -1203,6 +1279,14 @@
         },
         {
           "type": "unpacked_map",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -1327,6 +1411,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -1336,6 +1424,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -1415,11 +1507,19 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "throw",
           "named": true
         },
         {
@@ -1553,6 +1653,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -1569,6 +1673,10 @@
           "named": true
         },
         {
+          "type": "continue",
+          "named": true
+        },
+        {
           "type": "debug",
           "named": true
         },
@@ -1581,11 +1689,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -1601,11 +1717,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -1649,6 +1773,10 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -1657,11 +1785,31 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
+          "type": "throw",
+          "named": true
+        },
+        {
           "type": "true",
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -1807,6 +1955,10 @@
           "named": true
         },
         {
+          "type": "if",
+          "named": true
+        },
+        {
           "type": "list",
           "named": true
         },
@@ -1909,6 +2061,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -1918,6 +2074,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -1997,11 +2157,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -2035,6 +2203,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -2044,6 +2216,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -2123,11 +2299,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -2165,6 +2349,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -2174,6 +2362,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -2253,11 +2445,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -2373,11 +2573,217 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "import",
+            "named": true
+          },
+          {
+            "type": "let_assign",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "loop",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "meta",
+            "named": true
+          },
+          {
+            "type": "modify_assign",
+            "named": true
+          },
+          {
+            "type": "multi_assign",
+            "named": true
+          },
+          {
+            "type": "negate",
+            "named": true
+          },
+          {
+            "type": "not",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "return",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "switch",
+            "named": true
+          },
+          {
+            "type": "throw",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "yield",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "entry_inline",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "meta",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "assign",
+            "named": true
+          },
+          {
+            "type": "binary_op",
+            "named": true
+          },
+          {
+            "type": "boolean_op",
+            "named": true
+          },
+          {
+            "type": "break",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "chain",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
+            "named": true
+          },
+          {
+            "type": "debug",
+            "named": true
+          },
+          {
+            "type": "export",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
+            "type": "function",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -2394,10 +2800,6 @@
           },
           {
             "type": "map",
-            "named": true
-          },
-          {
-            "type": "map_block",
             "named": true
           },
           {
@@ -2473,156 +2875,6 @@
     }
   },
   {
-    "type": "entry_inline",
-    "named": true,
-    "fields": {
-      "key": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "meta",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          }
-        ]
-      },
-      "value": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "assign",
-            "named": true
-          },
-          {
-            "type": "binary_op",
-            "named": true
-          },
-          {
-            "type": "boolean_op",
-            "named": true
-          },
-          {
-            "type": "call",
-            "named": true
-          },
-          {
-            "type": "chain",
-            "named": true
-          },
-          {
-            "type": "comparison_op",
-            "named": true
-          },
-          {
-            "type": "debug",
-            "named": true
-          },
-          {
-            "type": "export",
-            "named": true
-          },
-          {
-            "type": "false",
-            "named": true
-          },
-          {
-            "type": "function",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "import",
-            "named": true
-          },
-          {
-            "type": "let_assign",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "map",
-            "named": true
-          },
-          {
-            "type": "meta",
-            "named": true
-          },
-          {
-            "type": "modify_assign",
-            "named": true
-          },
-          {
-            "type": "multi_assign",
-            "named": true
-          },
-          {
-            "type": "negate",
-            "named": true
-          },
-          {
-            "type": "not",
-            "named": true
-          },
-          {
-            "type": "null",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "parenthesized",
-            "named": true
-          },
-          {
-            "type": "range",
-            "named": true
-          },
-          {
-            "type": "range_inclusive",
-            "named": true
-          },
-          {
-            "type": "self",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "true",
-            "named": true
-          },
-          {
-            "type": "tuple",
-            "named": true
-          },
-          {
-            "type": "yield",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
     "type": "escape",
     "named": true,
     "fields": {}
@@ -2641,154 +2893,6 @@
         },
         {
           "type": "binary_op",
-          "named": true
-        },
-        {
-          "type": "boolean_op",
-          "named": true
-        },
-        {
-          "type": "call",
-          "named": true
-        },
-        {
-          "type": "chain",
-          "named": true
-        },
-        {
-          "type": "comma_separated",
-          "named": true
-        },
-        {
-          "type": "comparison_op",
-          "named": true
-        },
-        {
-          "type": "debug",
-          "named": true
-        },
-        {
-          "type": "export",
-          "named": true
-        },
-        {
-          "type": "false",
-          "named": true
-        },
-        {
-          "type": "function",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "import",
-          "named": true
-        },
-        {
-          "type": "let_assign",
-          "named": true
-        },
-        {
-          "type": "list",
-          "named": true
-        },
-        {
-          "type": "map",
-          "named": true
-        },
-        {
-          "type": "map_block",
-          "named": true
-        },
-        {
-          "type": "meta",
-          "named": true
-        },
-        {
-          "type": "modify_assign",
-          "named": true
-        },
-        {
-          "type": "multi_assign",
-          "named": true
-        },
-        {
-          "type": "negate",
-          "named": true
-        },
-        {
-          "type": "not",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "parenthesized",
-          "named": true
-        },
-        {
-          "type": "range",
-          "named": true
-        },
-        {
-          "type": "range_inclusive",
-          "named": true
-        },
-        {
-          "type": "self",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "true",
-          "named": true
-        },
-        {
-          "type": "tuple",
-          "named": true
-        },
-        {
-          "type": "yield",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "fill_char",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "finally",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "assign",
-          "named": true
-        },
-        {
-          "type": "binary_op",
-          "named": true
-        },
-        {
-          "type": "block",
           "named": true
         },
         {
@@ -2931,6 +3035,202 @@
     }
   },
   {
+    "type": "fill_char",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "finally",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "assign",
+          "named": true
+        },
+        {
+          "type": "binary_op",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "boolean_op",
+          "named": true
+        },
+        {
+          "type": "break",
+          "named": true
+        },
+        {
+          "type": "call",
+          "named": true
+        },
+        {
+          "type": "chain",
+          "named": true
+        },
+        {
+          "type": "comma_separated",
+          "named": true
+        },
+        {
+          "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
+          "named": true
+        },
+        {
+          "type": "debug",
+          "named": true
+        },
+        {
+          "type": "export",
+          "named": true
+        },
+        {
+          "type": "false",
+          "named": true
+        },
+        {
+          "type": "for",
+          "named": true
+        },
+        {
+          "type": "function",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
+          "named": true
+        },
+        {
+          "type": "import",
+          "named": true
+        },
+        {
+          "type": "let_assign",
+          "named": true
+        },
+        {
+          "type": "list",
+          "named": true
+        },
+        {
+          "type": "loop",
+          "named": true
+        },
+        {
+          "type": "map",
+          "named": true
+        },
+        {
+          "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
+          "type": "meta",
+          "named": true
+        },
+        {
+          "type": "modify_assign",
+          "named": true
+        },
+        {
+          "type": "multi_assign",
+          "named": true
+        },
+        {
+          "type": "negate",
+          "named": true
+        },
+        {
+          "type": "not",
+          "named": true
+        },
+        {
+          "type": "null",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "parenthesized",
+          "named": true
+        },
+        {
+          "type": "range",
+          "named": true
+        },
+        {
+          "type": "range_inclusive",
+          "named": true
+        },
+        {
+          "type": "return",
+          "named": true
+        },
+        {
+          "type": "self",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "switch",
+          "named": true
+        },
+        {
+          "type": "throw",
+          "named": true
+        },
+        {
+          "type": "true",
+          "named": true
+        },
+        {
+          "type": "try",
+          "named": true
+        },
+        {
+          "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
+          "named": true
+        },
+        {
+          "type": "yield",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "for",
     "named": true,
     "fields": {
@@ -3005,11 +3305,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -3025,11 +3333,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -3085,6 +3401,10 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "throw",
             "named": true
           },
@@ -3093,7 +3413,19 @@
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -3119,6 +3451,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -3128,6 +3464,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -3215,11 +3555,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -3246,6 +3594,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "type",
+          "named": true
+        },
         {
           "type": "unpacked_map",
           "named": true
@@ -3345,6 +3697,204 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "function",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "import",
+            "named": true
+          },
+          {
+            "type": "let_assign",
+            "named": true
+          },
+          {
+            "type": "list",
+            "named": true
+          },
+          {
+            "type": "loop",
+            "named": true
+          },
+          {
+            "type": "map",
+            "named": true
+          },
+          {
+            "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "meta",
+            "named": true
+          },
+          {
+            "type": "modify_assign",
+            "named": true
+          },
+          {
+            "type": "multi_assign",
+            "named": true
+          },
+          {
+            "type": "negate",
+            "named": true
+          },
+          {
+            "type": "not",
+            "named": true
+          },
+          {
+            "type": "null",
+            "named": true
+          },
+          {
+            "type": "number",
+            "named": true
+          },
+          {
+            "type": "parenthesized",
+            "named": true
+          },
+          {
+            "type": "range",
+            "named": true
+          },
+          {
+            "type": "range_inclusive",
+            "named": true
+          },
+          {
+            "type": "return",
+            "named": true
+          },
+          {
+            "type": "self",
+            "named": true
+          },
+          {
+            "type": "string",
+            "named": true
+          },
+          {
+            "type": "switch",
+            "named": true
+          },
+          {
+            "type": "throw",
+            "named": true
+          },
+          {
+            "type": "true",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "yield",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "args",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "if",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "assign",
+            "named": true
+          },
+          {
+            "type": "binary_op",
+            "named": true
+          },
+          {
+            "type": "boolean_op",
+            "named": true
+          },
+          {
+            "type": "break",
+            "named": true
+          },
+          {
+            "type": "call",
+            "named": true
+          },
+          {
+            "type": "chain",
+            "named": true
+          },
+          {
+            "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
+            "named": true
+          },
+          {
+            "type": "debug",
+            "named": true
+          },
+          {
+            "type": "export",
+            "named": true
+          },
+          {
+            "type": "false",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
@@ -3366,10 +3916,6 @@
           },
           {
             "type": "map",
-            "named": true
-          },
-          {
-            "type": "map_block",
             "named": true
           },
           {
@@ -3441,152 +3987,6 @@
             "named": true
           }
         ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "args",
-          "named": true
-        },
-        {
-          "type": "type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "if",
-    "named": true,
-    "fields": {
-      "condition": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "assign",
-            "named": true
-          },
-          {
-            "type": "binary_op",
-            "named": true
-          },
-          {
-            "type": "boolean_op",
-            "named": true
-          },
-          {
-            "type": "call",
-            "named": true
-          },
-          {
-            "type": "chain",
-            "named": true
-          },
-          {
-            "type": "comparison_op",
-            "named": true
-          },
-          {
-            "type": "debug",
-            "named": true
-          },
-          {
-            "type": "export",
-            "named": true
-          },
-          {
-            "type": "false",
-            "named": true
-          },
-          {
-            "type": "function",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "import",
-            "named": true
-          },
-          {
-            "type": "let_assign",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "map",
-            "named": true
-          },
-          {
-            "type": "meta",
-            "named": true
-          },
-          {
-            "type": "modify_assign",
-            "named": true
-          },
-          {
-            "type": "multi_assign",
-            "named": true
-          },
-          {
-            "type": "negate",
-            "named": true
-          },
-          {
-            "type": "not",
-            "named": true
-          },
-          {
-            "type": "null",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "parenthesized",
-            "named": true
-          },
-          {
-            "type": "range",
-            "named": true
-          },
-          {
-            "type": "range_inclusive",
-            "named": true
-          },
-          {
-            "type": "self",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "true",
-            "named": true
-          },
-          {
-            "type": "tuple",
-            "named": true
-          },
-          {
-            "type": "yield",
-            "named": true
-          }
-        ]
       },
       "else": {
         "multiple": false,
@@ -3605,6 +4005,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -3613,7 +4017,15 @@
             "named": true
           },
           {
+            "type": "comma_separated",
+            "named": true
+          },
+          {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -3693,11 +4105,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -3735,6 +4155,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -3743,7 +4167,15 @@
             "named": true
           },
           {
+            "type": "comma_separated",
+            "named": true
+          },
+          {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -3823,11 +4255,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -4049,6 +4489,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -4062,6 +4506,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -4149,11 +4597,19 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "throw",
           "named": true
         },
         {
@@ -4196,6 +4652,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -4205,6 +4665,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -4220,11 +4684,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -4240,11 +4712,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -4304,6 +4784,10 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
@@ -4312,11 +4796,31 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
+            "type": "throw",
+            "named": true
+          },
+          {
             "type": "true",
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -4448,11 +4952,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -4468,11 +4980,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -4528,6 +5048,10 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "throw",
             "named": true
           },
@@ -4536,7 +5060,19 @@
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -4784,11 +5320,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -4804,11 +5348,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -4864,6 +5416,10 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "throw",
             "named": true
           },
@@ -4872,7 +5428,19 @@
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -5053,11 +5621,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -5073,11 +5649,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -5133,6 +5717,10 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
           "type": "throw",
           "named": true
         },
@@ -5141,7 +5729,19 @@
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -5200,6 +5800,10 @@
           "named": true
         },
         {
+          "type": "type",
+          "named": true
+        },
+        {
           "type": "unpacked_map",
           "named": true
         },
@@ -5252,6 +5856,10 @@
         },
         {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "type",
           "named": true
         },
         {
@@ -5322,6 +5930,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -5331,6 +5943,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -5346,11 +5962,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -5366,7 +5990,15 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -5410,6 +6042,10 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -5418,11 +6054,31 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
+          "type": "throw",
+          "named": true
+        },
+        {
           "type": "true",
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -5655,6 +6311,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -5664,6 +6324,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -5679,11 +6343,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -5699,11 +6371,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -5763,6 +6443,10 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
@@ -5771,11 +6455,31 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
+            "type": "throw",
+            "named": true
+          },
+          {
             "type": "true",
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -5874,6 +6578,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -5883,6 +6591,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -5962,11 +6674,19 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "throw",
           "named": true
         },
         {
@@ -6010,6 +6730,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -6019,6 +6743,10 @@
         },
         {
           "type": "comparison_op",
+          "named": true
+        },
+        {
+          "type": "continue",
           "named": true
         },
         {
@@ -6039,6 +6767,10 @@
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -6114,11 +6846,19 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
         {
           "type": "string",
+          "named": true
+        },
+        {
+          "type": "throw",
           "named": true
         },
         {
@@ -6642,6 +7382,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -6658,6 +7402,10 @@
           "named": true
         },
         {
+          "type": "continue",
+          "named": true
+        },
+        {
           "type": "debug",
           "named": true
         },
@@ -6670,11 +7418,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -6690,11 +7446,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -6738,6 +7502,10 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -6746,11 +7514,31 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
+          "type": "throw",
+          "named": true
+        },
+        {
           "type": "true",
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -6842,6 +7630,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -6851,6 +7643,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -6930,11 +7726,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -7012,11 +7816,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -7032,11 +7844,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -7092,6 +7912,10 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "throw",
             "named": true
           },
@@ -7100,7 +7924,19 @@
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -7172,11 +8008,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -7192,11 +8036,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -7252,6 +8104,10 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
           "type": "throw",
           "named": true
         },
@@ -7260,7 +8116,19 @@
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -7291,6 +8159,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -7307,6 +8179,10 @@
           "named": true
         },
         {
+          "type": "continue",
+          "named": true
+        },
+        {
           "type": "debug",
           "named": true
         },
@@ -7319,11 +8195,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -7339,11 +8223,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -7387,6 +8279,10 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -7395,11 +8291,31 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
+          "type": "throw",
+          "named": true
+        },
+        {
           "type": "true",
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -7478,11 +8394,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -7498,11 +8422,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -7558,6 +8490,10 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
           "type": "throw",
           "named": true
         },
@@ -7566,7 +8502,19 @@
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {
@@ -7705,11 +8653,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -7725,11 +8681,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -7785,6 +8749,10 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "throw",
             "named": true
           },
@@ -7793,7 +8761,19 @@
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -7819,6 +8799,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -7828,6 +8812,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -7907,11 +8895,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -8014,11 +9010,19 @@
             "named": true
           },
           {
+            "type": "for",
+            "named": true
+          },
+          {
             "type": "function",
             "named": true
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "if",
             "named": true
           },
           {
@@ -8034,11 +9038,19 @@
             "named": true
           },
           {
+            "type": "loop",
+            "named": true
+          },
+          {
             "type": "map",
             "named": true
           },
           {
             "type": "map_block",
+            "named": true
+          },
+          {
+            "type": "match",
             "named": true
           },
           {
@@ -8094,6 +9106,10 @@
             "named": true
           },
           {
+            "type": "switch",
+            "named": true
+          },
+          {
             "type": "throw",
             "named": true
           },
@@ -8102,7 +9118,19 @@
             "named": true
           },
           {
+            "type": "try",
+            "named": true
+          },
+          {
             "type": "tuple",
+            "named": true
+          },
+          {
+            "type": "until",
+            "named": true
+          },
+          {
+            "type": "while",
             "named": true
           },
           {
@@ -8128,6 +9156,10 @@
             "named": true
           },
           {
+            "type": "break",
+            "named": true
+          },
+          {
             "type": "call",
             "named": true
           },
@@ -8137,6 +9169,10 @@
           },
           {
             "type": "comparison_op",
+            "named": true
+          },
+          {
+            "type": "continue",
             "named": true
           },
           {
@@ -8216,11 +9252,19 @@
             "named": true
           },
           {
+            "type": "return",
+            "named": true
+          },
+          {
             "type": "self",
             "named": true
           },
           {
             "type": "string",
+            "named": true
+          },
+          {
+            "type": "throw",
             "named": true
           },
           {
@@ -8260,6 +9304,10 @@
           "named": true
         },
         {
+          "type": "break",
+          "named": true
+        },
+        {
           "type": "call",
           "named": true
         },
@@ -8276,6 +9324,10 @@
           "named": true
         },
         {
+          "type": "continue",
+          "named": true
+        },
+        {
           "type": "debug",
           "named": true
         },
@@ -8288,11 +9340,19 @@
           "named": true
         },
         {
+          "type": "for",
+          "named": true
+        },
+        {
           "type": "function",
           "named": true
         },
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "if",
           "named": true
         },
         {
@@ -8308,11 +9368,19 @@
           "named": true
         },
         {
+          "type": "loop",
+          "named": true
+        },
+        {
           "type": "map",
           "named": true
         },
         {
           "type": "map_block",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -8356,6 +9424,10 @@
           "named": true
         },
         {
+          "type": "return",
+          "named": true
+        },
+        {
           "type": "self",
           "named": true
         },
@@ -8364,11 +9436,31 @@
           "named": true
         },
         {
+          "type": "switch",
+          "named": true
+        },
+        {
+          "type": "throw",
+          "named": true
+        },
+        {
           "type": "true",
           "named": true
         },
         {
+          "type": "try",
+          "named": true
+        },
+        {
           "type": "tuple",
+          "named": true
+        },
+        {
+          "type": "until",
+          "named": true
+        },
+        {
+          "type": "while",
           "named": true
         },
         {

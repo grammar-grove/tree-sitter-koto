@@ -1,0 +1,322 @@
+========================================
+function body block on the same line
+========================================
+
+f = |k| match k
+  1 then 2
+
+---
+
+(module
+  (assign
+    (identifier)
+    (function
+      (args
+        (arg
+          (variable
+            (identifier))))
+      (match
+        (match_conditions
+          (identifier))
+        (match_arm
+          (match_patterns
+            (number))
+          (number))))))
+
+========================================
+function body if in call argument
+========================================
+
+f |x| if x
+  x
+
+---
+
+(module
+  (call
+    (identifier)
+    (call_arg
+      (function
+        (args
+          (arg
+            (variable
+              (identifier))))
+        (if
+          (identifier)
+          (block
+            (identifier)))))))
+
+========================================
+indented if as assigned value
+========================================
+
+x =
+  if a
+    1
+  else
+    2
+
+---
+
+(module
+  (assign
+    (identifier)
+    (if
+      (identifier)
+      (block
+        (number))
+      (else
+        (block
+          (number))))))
+
+========================================
+block as map entry value
+========================================
+
+m =
+  x: if a
+      1
+    else
+      2
+  y: match b
+    1 then 2
+
+---
+
+(module
+  (assign
+    (identifier)
+    (map_block
+      (entry_block
+        (identifier)
+        (if
+          (identifier)
+          (block
+            (number))
+          (else
+            (block
+              (number)))))
+      (entry_block
+        (identifier)
+        (match
+          (match_conditions
+            (identifier))
+          (match_arm
+            (match_patterns
+              (number))
+            (number)))))))
+
+========================================
+block as compound assignment value
+========================================
+
+x += if y
+  1
+
+---
+
+(module
+  (modify_assign
+    (identifier)
+    (if
+      (identifier)
+      (block
+        (number)))))
+
+========================================
+pipe into a paren-free call
+========================================
+
+f x -> g 1, 2
+0 -> h y..., z...
+
+---
+
+(module
+  (boolean_op
+    (call
+      (identifier)
+      (call_arg
+        (identifier)))
+    (call
+      (identifier)
+      (call_arg
+        (number))
+      (call_arg
+        (number))))
+  (boolean_op
+    (number)
+    (call
+      (identifier)
+      (call_arg
+        (identifier)
+        (ellipsis))
+      (call_arg
+        (identifier)
+        (ellipsis)))))
+
+========================================
+inline if with tuple branches
+========================================
+
+x = if a then 1, 2 else 3, 4
+
+---
+
+(module
+  (assign
+    (identifier)
+    (if
+      (identifier)
+      (comma_separated
+        (number)
+        (number))
+      (comma_separated
+        (number)
+        (number)))))
+
+========================================
+inline if as map and list values
+========================================
+
+x = [if a then b else c]
+y = (if a then b else c)
+
+---
+
+(module
+  (assign
+    (identifier)
+    (list
+      (element
+        (if
+          (identifier)
+          (identifier)
+          (identifier)))))
+  (assign
+    (identifier)
+    (parenthesized
+      (if
+        (identifier)
+        (identifier)
+        (identifier)))))
+
+========================================
+leaving a block from an expression
+========================================
+
+x = y or return
+if a then return -1
+
+---
+
+(module
+  (assign
+    (identifier)
+    (boolean_op
+      (identifier)
+      (return)))
+  (if
+    (identifier)
+    (return
+      (negate
+        (number)))))
+
+========================================
+type hints on patterns
+========================================
+
+f = |{x}: Foo, (a, b): Tuple| a
+for {x}: Foo in y
+  x
+match y
+  {x}: Bar then 1
+  (a, b): Tuple then 2
+
+---
+
+(module
+  (assign
+    (identifier)
+    (function
+      (args
+        (arg
+          (map
+            (variable
+              (identifier)))
+          (type
+            (identifier)))
+        (arg
+          (tuple
+            (arg
+              (variable
+                (identifier)))
+            (arg
+              (variable
+                (identifier))))
+          (type
+            (identifier))))
+      (identifier)))
+  (for
+    (for_args
+      (unpacked_map
+        (variable
+          (identifier)))
+      (type
+        (identifier)))
+    (identifier)
+    (block
+      (identifier)))
+  (match
+    (match_conditions
+      (identifier))
+    (match_arm
+      (match_patterns
+        (unpacked_map
+          (variable
+            (identifier)))
+        (type
+          (identifier)))
+      (number))
+    (match_arm
+      (match_patterns
+        (tuple
+          (element
+            (identifier))
+          (element
+            (identifier)))
+        (type
+          (identifier)))
+      (number))))
+
+========================================
+keywords as lookups and map keys
+========================================
+
+x = a.match b.in
+y = {from: 1, if: 2}
+
+---
+
+(module
+  (assign
+    (identifier)
+    (call
+      (chain
+        (identifier)
+        (lookup
+          (identifier)))
+      (call_arg
+        (chain
+          (identifier)
+          (lookup
+            (identifier))))))
+  (assign
+    (identifier)
+    (map
+      (entry_inline
+        (identifier)
+        (number))
+      (entry_inline
+        (identifier)
+        (number)))))
