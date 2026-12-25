@@ -3,10 +3,10 @@ double = |x| x + x
 
 zoo = {
 # <- definition.variable
-  speak: |self| double(self.age),
+  speak: || double(self.age),
 # ^ definition.method
 #               ^ reference.call
-  @display: |self| 'zoo',
+  @display: || 'zoo',
 # ^ definition.method
 }
 
