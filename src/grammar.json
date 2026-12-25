@@ -499,6 +499,19 @@
         }
       ]
     },
+    "_line_end": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_newline"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_closing"
+        }
+      ]
+    },
     "_constants": {
       "type": "CHOICE",
       "members": [
@@ -3512,8 +3525,21 @@
                                 "type": "FIELD",
                                 "name": "else",
                                 "content": {
-                                  "type": "SYMBOL",
-                                  "name": "_expressions"
+                                  "type": "CHOICE",
+                                  "members": [
+                                    {
+                                      "type": "SYMBOL",
+                                      "name": "_expression"
+                                    },
+                                    {
+                                      "type": "PREC_DYNAMIC",
+                                      "value": -1,
+                                      "content": {
+                                        "type": "SYMBOL",
+                                        "name": "comma_separated"
+                                      }
+                                    }
+                                  ]
                                 }
                               }
                             ]
@@ -3536,7 +3562,7 @@
                   },
                   {
                     "type": "SYMBOL",
-                    "name": "_newline"
+                    "name": "_line_end"
                   }
                 ]
               },
@@ -3574,7 +3600,7 @@
               },
               {
                 "type": "SYMBOL",
-                "name": "_newline"
+                "name": "_line_end"
               }
             ]
           }
@@ -5366,6 +5392,10 @@
     {
       "type": "SYMBOL",
       "name": "_map_indent"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_closing"
     },
     {
       "type": "SYMBOL",

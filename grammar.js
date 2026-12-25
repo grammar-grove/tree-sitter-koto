@@ -79,6 +79,7 @@ module.exports = grammar({
     $._line_continuation,
     $._spaced_minus,
     $._map_indent,
+    $._closing,
     $.error_sentinel,
   ],
 
@@ -173,6 +174,9 @@ module.exports = grammar({
         // Allow the expression to be left incomplete
         $._newline,
       ),
+
+    // A closing delimiter ends a line too, as in `(|| if a then b else c - 1)`
+    _line_end: ($) => choice($._newline, $._closing),
 
     _constants: ($) => choice($.self, $.true, $.false, $.null),
 
@@ -599,11 +603,17 @@ module.exports = grammar({
             seq(
               "then",
               field("then", $._expressions),
-              optional(choice(seq("else", field("else", $._expressions)), alias($._inline_else_if, $.else_if))),
-              $._newline,
+              optional(
+                choice(
+                  // A function that ends the line keeps the values after a comma, as in `else || 1, 2`
+                  seq("else", field("else", choice($._expression, prec.dynamic(-1, $.comma_separated)))),
+                  alias($._inline_else_if, $.else_if),
+                ),
+              ),
+              $._line_end,
             ),
             seq(field("then", $.block), repeat($.else_if), optional($.else)),
-            $._newline,
+            $._line_end,
           ),
         ),
       ),

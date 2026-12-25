@@ -14,9 +14,6 @@ merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) rec
 
 - Nesting more than 384 indented blocks, or more than 200 strings inside one another's interpolations, is a parse error:
   the scanner state is limited to 1024 bytes.
-- Inside parentheses, a function whose body is an inline `if` cannot end in arithmetic, as in
-  `(|n| if n then 1 else n - 1)`: the parse has an `ERROR`. The rule that accepts it takes the parse table past the
-  generator's limit of 65535 actions.
 - An inline `if` is not an operand: `1 + if a then b else c` leaves an `ERROR`, `1 + (if a then b else c)` parses.
 - The words Koto reserves are not names, except after a `.`. Most map keys may also use them, but not the first key of an
   indented map.

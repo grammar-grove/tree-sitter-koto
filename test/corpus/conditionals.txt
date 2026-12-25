@@ -391,3 +391,60 @@ match foo, bar
           (string_quote)
           (string_content)
           (string_quote))))))
+
+==================
+Inline if ending a function inside a closing delimiter
+==================
+(|n| if n then 1 else n - 1)
+[|| if a then b else c..d]
+f(|| if a then b else c + 1)
+(|| if a then b else || 1, 2)
+
+---
+
+(module
+  (parenthesized
+    (function
+      (args
+        (arg
+          (variable
+            (identifier))))
+      (if
+        (identifier)
+        (number)
+        (binary_op
+          (identifier)
+          (number)))))
+  (list
+    (element
+      (function
+        (args)
+        (if
+          (identifier)
+          (identifier)
+          (range
+            (identifier)
+            (identifier))))))
+  (chain
+    (identifier)
+    (call_args
+      (call_arg
+        (function
+          (args)
+          (if
+            (identifier)
+            (identifier)
+            (binary_op
+              (identifier)
+              (number)))))))
+  (parenthesized
+    (function
+      (args)
+      (if
+        (identifier)
+        (identifier)
+        (function
+          (args)
+          (comma_separated
+            (number)
+            (number)))))))

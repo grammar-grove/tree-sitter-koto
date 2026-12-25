@@ -19,6 +19,7 @@ enum TokenType {
   LINE_CONTINUATION,
   SPACED_MINUS,
   MAP_INDENT,
+  CLOSING,
   ERROR_SENTINEL,
 };
 
@@ -433,6 +434,14 @@ bool tree_sitter_koto_external_scanner_scan(void* payload, TSLexer* lexer, const
   // Handle newline
   if (valid_symbols[NEWLINE] && has_newline) {
     lexer->result_symbol = NEWLINE;
+    return true;
+  }
+
+  // A closing delimiter ends a line without a line break
+  if (
+      valid_symbols[CLOSING] && !error_recovery
+      && (lexer->lookahead == ')' || lexer->lookahead == ']' || lexer->lookahead == '}')) {
+    lexer->result_symbol = CLOSING;
     return true;
   }
 
