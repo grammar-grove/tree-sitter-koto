@@ -12,8 +12,9 @@ merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) rec
 
 ## Known limitations
 
-- Nesting more than 384 indented blocks, or more than 200 strings inside one another's interpolations, is a parse error:
-  the scanner state is limited to 1024 bytes.
+- The scanner state is limited to 1024 bytes, so it tracks 384 indented blocks and 200 strings inside one another's
+  interpolations. Deeper nesting is a parse error, except that the first block or two past 384 are read wrongly with no
+  `ERROR`.
 - An inline `if` is not an operand: `1 + if a then b else c` leaves an `ERROR`, `1 + (if a then b else c)` parses.
 - The words Koto reserves are not names, except after a `.`. Most map keys may also use them, but not the first key of an
   indented map.
